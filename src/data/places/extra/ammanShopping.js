@@ -1,0 +1,382 @@
+/**
+ * أماكن إضافية — عمّان — تسوق
+ * مولّد من scripts/split-extra-raw-amman.mjs — عدد السجلات: 17
+ */
+export const AMMAN_SHOPPING_RAW = [
+  {
+    "id": 73,
+    "name": "City Mall",
+    "nameAr": "سيتي مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "ماركا",
+    "rating": 4.5,
+    "reviewCount": 5000,
+    "descriptionAr": "مول كبير: أزياء، مطاعم، سينما وترفيه عائلي.",
+    "description": "Major mall — fashion, dining, cinema, and family entertainment.",
+    "tags": [
+      "تسوق",
+      "عائلي"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9883,
+    "lng": 35.9917,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 74,
+    "name": "Taj Mall",
+    "nameAr": "تاج مول",
+    "category": "shopping",
+    "priceRange": "expensive",
+    "governorate": "عمان",
+    "area": "عبدون",
+    "rating": 4.6,
+    "reviewCount": 4200,
+    "descriptionAr": "تسوق وطعام ومقاهٍ بمستوى راقٍ.",
+    "description": "Upscale shopping, dining, and cafés.",
+    "tags": [
+      "فاخر",
+      "ماركات"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9404477,
+    "lng": 35.8882999,
+    "emoji": "🛍️",
+    "locationApproximate": false,
+    "googleMapsUrl": "https://maps.app.goo.gl/QhBixcgqCLrBzQtz8"
+  },
+  {
+    "id": 79,
+    "name": "Amman Mall",
+    "nameAr": "عمان مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "الخلدا",
+    "rating": 4.4,
+    "reviewCount": 3200,
+    "descriptionAr": "مول عائلي: محلات، مطاعم ومواقف واسعة.",
+    "description": "Family mall with shops, dining, and ample parking.",
+    "tags": [
+      "تسوق",
+      "عائلي"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9907,
+    "lng": 35.8648,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 80,
+    "name": "Mecca Mall",
+    "nameAr": "مكة مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "شارع مكة",
+    "rating": 4.5,
+    "reviewCount": 5500,
+    "descriptionAr": "من أكبر مراكز التسوق: ماركات ومطاعم وترفيه.",
+    "description": "One of the largest malls — brands, dining, and entertainment.",
+    "tags": [
+      "تسوق",
+      "ماركات"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١١:٠٠ م",
+    "phone": null,
+    "lat": 31.9815,
+    "lng": 35.8785,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 81,
+    "name": "The Plaza Outlets",
+    "nameAr": "ذا بلازا أوتلتس",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "ضاحية الرشيد",
+    "rating": 4.3,
+    "reviewCount": 2100,
+    "descriptionAr": "وجهة أوتلت وتخفيضات مع ماركات متنوعة.",
+    "description": "Outlet-style shopping with discounts and varied brands.",
+    "tags": [
+      "أوتلت",
+      "تخفيضات"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9642,
+    "lng": 35.8725,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 82,
+    "name": "Abdali Mall",
+    "nameAr": "عبدالي مول",
+    "category": "shopping",
+    "priceRange": "expensive",
+    "governorate": "عمان",
+    "area": "العبدلي",
+    "rating": 4.5,
+    "reviewCount": 4100,
+    "descriptionAr": "تسوق ومطاعم وخدمات في مجمع حديث.",
+    "description": "Shopping, dining, and services in a modern complex.",
+    "tags": [
+      "تسوق",
+      "عبدلي"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9628,
+    "lng": 35.9068,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 83,
+    "name": "Murjan Mall",
+    "nameAr": "مرجان مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "ماركا",
+    "rating": 4.2,
+    "reviewCount": 1800,
+    "descriptionAr": "مركز تسوق بمحلات ومطاعم ومواقف.",
+    "description": "Shopping center with stores, dining, and parking.",
+    "tags": [
+      "تسوق",
+      "عائلي"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9942,
+    "lng": 35.9935,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 84,
+    "name": "The Galleria Mall",
+    "nameAr": "جاليريا مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "طريق المطار",
+    "rating": 4.4,
+    "reviewCount": 3800,
+    "descriptionAr": "مول كبير: تسوق وترفيه وعلامات تجارية متنوعة.",
+    "description": "Large mall — shopping, entertainment, and varied brands.",
+    "tags": [
+      "تسوق",
+      "ترفيه"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9589,
+    "lng": 35.9872,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 85,
+    "name": "Baraka Mall",
+    "nameAr": "بركة مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "تلاع العلي",
+    "rating": 4.2,
+    "reviewCount": 1600,
+    "descriptionAr": "مركز تسوق محلي بأجواء عائلية.",
+    "description": "Local shopping mall with a family-friendly feel.",
+    "tags": [
+      "تسوق",
+      "عائلي"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 32.0145,
+    "lng": 35.8648,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 86,
+    "name": "Gardens Mall",
+    "nameAr": "جاردنز مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "الجاردنز",
+    "rating": 4.3,
+    "reviewCount": 2200,
+    "descriptionAr": "تسوق ومطاعم وخدمات يومية.",
+    "description": "Shopping, dining, and everyday services.",
+    "tags": [
+      "تسوق",
+      "جاردنز"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9755,
+    "lng": 35.881,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 87,
+    "name": "Avenue Mall",
+    "nameAr": "أفينيو مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "طريق المطار",
+    "rating": 4.2,
+    "reviewCount": 1400,
+    "descriptionAr": "مركز تسوق بمحلات ومطاعم متنوعة.",
+    "description": "Shopping mall with varied stores and dining.",
+    "tags": [
+      "تسوق",
+      "ماركات"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.9695,
+    "lng": 35.9735,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 88,
+    "name": "Al Raya Mall",
+    "nameAr": "الراية مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "عمان",
+    "rating": 4.1,
+    "reviewCount": 900,
+    "descriptionAr": "مركز تسوق محلي متنوع المحلات.",
+    "description": "Local mall with a mix of retail.",
+    "tags": [
+      "تسوق"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.977,
+    "lng": 35.898,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 89,
+    "name": "Al Mukhtar Mall",
+    "nameAr": "المختار مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "جبل الحسين",
+    "rating": 4,
+    "reviewCount": 750,
+    "descriptionAr": "مول بمحلات يومية ومطاعم ومواقف.",
+    "description": "Mall with everyday shops, eateries, and parking.",
+    "tags": [
+      "تسوق",
+      "شعبي"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.973,
+    "lng": 35.919,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 90,
+    "name": "Istiklal Mall",
+    "nameAr": "استقلال مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "شارع الاستقلال",
+    "rating": 4.2,
+    "reviewCount": 1900,
+    "descriptionAr": "مول متعدد الطوابق: محلات ومطاعم ومواقف.",
+    "description": "Multi-floor mall with shops, dining, and parking.",
+    "tags": [
+      "تسوق",
+      "وسط عمان"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": "+96265626364",
+    "lat": 31.9795,
+    "lng": 35.9221,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 91,
+    "name": "5B Mall",
+    "nameAr": "فايف بي مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "شارع القدس",
+    "rating": 4.2,
+    "reviewCount": 1400,
+    "descriptionAr": "مركز تسوق بمحلات ومطاعم ومواقف.",
+    "description": "Shopping mall with stores, dining, and parking.",
+    "tags": [
+      "تسوق",
+      "عائلي"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.919,
+    "lng": 35.9068,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 92,
+    "name": "Pavilion Mall",
+    "nameAr": "بافيليون مول",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "الياسمين",
+    "rating": 4.3,
+    "reviewCount": 2100,
+    "descriptionAr": "مول بمحلات ومطاعم ومواقف.",
+    "description": "Mall with retail, dining, and parking.",
+    "tags": [
+      "تسوق",
+      "الياسمين"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٣٠ م",
+    "phone": "+96264396606",
+    "lat": 31.9182,
+    "lng": 35.9015,
+    "emoji": "🛍️"
+  },
+  {
+    "id": 472,
+    "name": "Golden Gate — dining & retail",
+    "nameAr": "جولدن غيت — مطاعم وتسوق",
+    "category": "shopping",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "تاج مول",
+    "rating": 4,
+    "reviewCount": 467,
+    "descriptionAr": "منطقة/مجمع يضم خيارات أكل وتسوق (حسب الفرع).",
+    "description": "Area or complex with dining and retail options.",
+    "tags": [
+      "تسوق",
+      "مطاعم",
+      "عمان"
+    ],
+    "openingHours": "١٠:٠٠ ص - ١٠:٠٠ م",
+    "phone": null,
+    "lat": 31.941232,
+    "lng": 35.888045,
+    "emoji": "🛍️"
+  }
+];

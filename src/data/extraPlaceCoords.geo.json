@@ -1,0 +1,450 @@
+[
+  {
+    "id": 425,
+    "lat": 31.940722,
+    "lng": 35.883767,
+    "areaHint": "Amman",
+    "matchedQuery": "Wonder Garden عمان"
+  },
+  {
+    "id": 426,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "Zambak restaurant Amman"
+  },
+  {
+    "id": 427,
+    "lat": 31.947493,
+    "lng": 35.890332,
+    "areaHint": "Northern Abdoun",
+    "matchedQuery": "Rumman Collective Amman"
+  },
+  {
+    "id": 428,
+    "lat": 31.951569,
+    "lng": 35.923963,
+    "areaHint": "Amman",
+    "matchedQuery": "Komat Qash Amman"
+  },
+  {
+    "id": 429,
+    "lat": 31.994773,
+    "lng": 35.870966,
+    "areaHint": "منطقة تلاع العلي",
+    "matchedQuery": "Love.cow burger Amman"
+  },
+  {
+    "id": 430,
+    "lat": 31.952366,
+    "lng": 35.931179,
+    "areaHint": "الياسمين",
+    "matchedQuery": "Fuel coffee Amman Jordan"
+  },
+  {
+    "id": 431,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 432,
+    "lat": 31.952366,
+    "lng": 35.931179,
+    "areaHint": "الياسمين",
+    "matchedQuery": "Bunna coffee Amman"
+  },
+  {
+    "id": 433,
+    "lat": 31.951058,
+    "lng": 35.873812,
+    "areaHint": "Northern Abdoun",
+    "matchedQuery": "Dust n Dip Amman"
+  },
+  {
+    "id": 434,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 435,
+    "lat": 31.951519,
+    "lng": 35.932043,
+    "areaHint": "Jabal Amman",
+    "matchedQuery": "بيت شاكر مطعم عمان"
+  },
+  {
+    "id": 436,
+    "lat": 31.91686,
+    "lng": 35.862083,
+    "areaHint": "Marouf",
+    "matchedQuery": "Marouf Coffee Amman"
+  },
+  {
+    "id": 437,
+    "lat": 31.963548,
+    "lng": 35.908276,
+    "areaHint": "Abdali Boulevard",
+    "matchedQuery": "80s Bun Amman"
+  },
+  {
+    "id": 438,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "Tarla restaurant Amman"
+  },
+  {
+    "id": 439,
+    "lat": 31.964864,
+    "lng": 35.904094,
+    "areaHint": "Abdali Boulevard",
+    "matchedQuery": "The Promenade Abdali Amman"
+  },
+  {
+    "id": 440,
+    "lat": 31.957215,
+    "lng": 35.87104,
+    "areaHint": "bassou zone de résience",
+    "matchedQuery": "Sheraton Amman Hotel"
+  },
+  {
+    "id": 441,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 442,
+    "lat": 31.896948,
+    "lng": 35.914268,
+    "areaHint": "منطقة المقابلين",
+    "matchedQuery": "مطعم الساخن عمان"
+  },
+  {
+    "id": 443,
+    "lat": 31.950375,
+    "lng": 35.916116,
+    "areaHint": "Jabal Amman",
+    "matchedQuery": "Astor Lab عمان"
+  },
+  {
+    "id": 444,
+    "lat": 31.965738,
+    "lng": 35.845073,
+    "areaHint": "Wadi Al-Seer",
+    "matchedQuery": "Espresso Lab Amman"
+  },
+  {
+    "id": 445,
+    "lat": 31.956293,
+    "lng": 35.926811,
+    "areaHint": "Jabal Al-Webdeh",
+    "matchedQuery": "Four Winters Jordan"
+  },
+  {
+    "id": 446,
+    "lat": 31.973296,
+    "lng": 35.994436,
+    "areaHint": "Al Mahatta",
+    "matchedQuery": "Mam's Tenders Amman"
+  },
+  {
+    "id": 447,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 448,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 449,
+    "lat": 31.950983,
+    "lng": 35.922971,
+    "areaHint": "Jabal Amman",
+    "matchedQuery": "Buffalo Wings Rings Amman"
+  },
+  {
+    "id": 450,
+    "lat": 31.951519,
+    "lng": 35.932043,
+    "areaHint": "Jabal Amman",
+    "matchedQuery": "مطعم الشيخ عمان"
+  },
+  {
+    "id": 451,
+    "lat": 31.953379,
+    "lng": 35.884433,
+    "areaHint": "bassou zone de résience",
+    "matchedQuery": "Sushi Crush Amman"
+  },
+  {
+    "id": 452,
+    "lat": 32.000202,
+    "lng": 35.920324,
+    "areaHint": "منطقة بسمان",
+    "matchedQuery": "Twin Sip cafe Amman"
+  },
+  {
+    "id": 453,
+    "lat": 31.890161,
+    "lng": 35.859181,
+    "areaHint": "Marj Al-hamam",
+    "matchedQuery": "Crispy Chicken Amman Jordan"
+  },
+  {
+    "id": 454,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "2 Bites restaurant Amman"
+  },
+  {
+    "id": 455,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "Bitcoin Restaurant Amman Jordan"
+  },
+  {
+    "id": 456,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 457,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 458,
+    "lat": 31.970066,
+    "lng": 35.910653,
+    "areaHint": "Amman",
+    "matchedQuery": "San Rooftop Amman"
+  },
+  {
+    "id": 459,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "Antika restaurant Amman Jordan"
+  },
+  {
+    "id": 460,
+    "lat": 31.960043,
+    "lng": 35.88856,
+    "areaHint": "Amman",
+    "matchedQuery": "Shamsa Rooftop Amman"
+  },
+  {
+    "id": 461,
+    "lat": 31.948957,
+    "lng": 35.891468,
+    "areaHint": "bassou zone de résience",
+    "matchedQuery": "BLK cafe Amman Jordan"
+  },
+  {
+    "id": 462,
+    "lat": 31.966707,
+    "lng": 35.887033,
+    "areaHint": "Amman",
+    "matchedQuery": "Q Light cafe Amman"
+  },
+  {
+    "id": 463,
+    "lat": 31.946774,
+    "lng": 35.931166,
+    "areaHint": "Jabal Amman",
+    "matchedQuery": "Llulu's Garden Amman"
+  },
+  {
+    "id": 464,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 465,
+    "lat": 31.928414,
+    "lng": 35.937147,
+    "areaHint": "Al-Wehdat camp",
+    "matchedQuery": "مطعم الضيعة عمان"
+  },
+  {
+    "id": 466,
+    "lat": 31.949271,
+    "lng": 35.892072,
+    "areaHint": "bassou zone de résience",
+    "matchedQuery": "Alia Central restaurant Amman"
+  },
+  {
+    "id": 467,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "Mood restaurant Amman Jordan"
+  },
+  {
+    "id": 468,
+    "lat": 31.949864,
+    "lng": 35.92181,
+    "areaHint": "منطقة المدينة",
+    "matchedQuery": "Cerebro cafe Amman"
+  },
+  {
+    "id": 469,
+    "lat": 31.952366,
+    "lng": 35.931179,
+    "areaHint": "الياسمين",
+    "matchedQuery": "Bermuda Coffee Amman Jordan"
+  },
+  {
+    "id": 470,
+    "lat": 31.978,
+    "lng": 35.852,
+    "areaHint": "أم أذينة",
+    "matchedQuery": "Coco's cafe Amman Jordan"
+  },
+  {
+    "id": 471,
+    "lat": 31.967141,
+    "lng": 35.874028,
+    "areaHint": "ام اذينة الشرقي",
+    "matchedQuery": "K Coffee House Amman"
+  },
+  {
+    "id": 472,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 473,
+    "lat": 31.955846,
+    "lng": 35.909539,
+    "areaHint": "منطقة زهران",
+    "matchedQuery": "Grand Cinemas Amman"
+  },
+  {
+    "id": 474,
+    "lat": 31.964326,
+    "lng": 35.908353,
+    "areaHint": "Abdali Boulevard",
+    "matchedQuery": "Prime Cinemas Amman"
+  },
+  {
+    "id": 475,
+    "lat": 31.964326,
+    "lng": 35.908353,
+    "areaHint": "Abdali Boulevard",
+    "matchedQuery": "Taj Cinemas Amman"
+  },
+  {
+    "id": 476,
+    "lat": 31.951569,
+    "lng": 35.923963,
+    "areaHint": "Amman",
+    "matchedQuery": "bowling Amman Jordan"
+  },
+  {
+    "id": 477,
+    "lat": 31.977441,
+    "lng": 35.843522,
+    "areaHint": "Um al Summaq",
+    "matchedQuery": "karting Mecca Mall Amman"
+  },
+  {
+    "id": 478,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 479,
+    "lat": 31.953405,
+    "lng": 35.884088,
+    "areaHint": "bassou zone de résience",
+    "matchedQuery": "FreshEye juice Amman"
+  },
+  {
+    "id": 480,
+    "lat": 31.921495,
+    "lng": 35.928368,
+    "areaHint": "منطقة رأس العين",
+    "matchedQuery": "فلفل وسماق مطعم عمان"
+  },
+  {
+    "id": 481,
+    "lat": 31.950392,
+    "lng": 35.923889,
+    "areaHint": "Jabal Amman",
+    "matchedQuery": "Firefly Burger Amman"
+  },
+  {
+    "id": 482,
+    "lat": 31.954212,
+    "lng": 35.912323,
+    "areaHint": "Jabal Amman",
+    "matchedQuery": "Zii Lounge Amman"
+  },
+  {
+    "id": 483,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "Macera restaurant Amman Jordan"
+  },
+  {
+    "id": 484,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "Pergo restaurant Amman"
+  },
+  {
+    "id": 485,
+    "lat": 31.967299,
+    "lng": 35.877108,
+    "areaHint": "ام اذينة الشرقي",
+    "matchedQuery": "Mar Yohanna restaurant Amman"
+  },
+  {
+    "id": 486,
+    "lat": 31.96227,
+    "lng": 35.884117,
+    "areaHint": "Amman",
+    "matchedQuery": "Maakul Bulbul Amman"
+  },
+  {
+    "id": 487,
+    "lat": 31.9539,
+    "lng": 35.9106,
+    "areaHint": null,
+    "matchedQuery": null
+  },
+  {
+    "id": 488,
+    "lat": 31.960637,
+    "lng": 35.876554,
+    "areaHint": "Amman",
+    "matchedQuery": "Oliva restaurant Amman Jordan"
+  }
+]

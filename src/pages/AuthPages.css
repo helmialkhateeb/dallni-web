@@ -1,0 +1,49 @@
+/* Shared login / signup — focus & button states */
+.auth-shell .auth-input:focus {
+  outline: none;
+  border-color: rgba(0, 200, 150, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.18);
+}
+
+.auth-shell .auth-submit:not(:disabled) {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.auth-shell .auth-submit:not(:disabled):hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 200, 150, 0.38);
+}
+
+.auth-shell .auth-submit:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.auth-shell .auth-link {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.auth-shell .auth-link:hover {
+  border-bottom-color: currentColor;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: var(--auth-muted, #6b7280);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.25;
+}

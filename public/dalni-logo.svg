@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dallni">
+  <defs>
+    <linearGradient id="dalniPin" x1="120" y1="72" x2="392" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00f5c4"/>
+      <stop offset="0.55" stop-color="#00c896"/>
+      <stop offset="1" stop-color="#008f6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0b0e17"/>
+  <path
+    fill="url(#dalniPin)"
+    d="M256 72c-84 0-152 68-152 152 0 0 0 12 8 32l144 248 144-248c8-20 8-32 8-32 0-84-68-152-152-152z"
+  />
+  <path fill="#0b0e17" opacity="0.22" d="M256 108c-64 0-116 52-116 116 0 8 2 18 6 28l110 190 110-190c4-10 6-20 6-28 0-64-52-116-116-116z"/>
+  <circle cx="256" cy="224" r="78" fill="#eef2ff" opacity="0.12"/>
+  <circle cx="256" cy="224" r="52" fill="#0e1117" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+  <circle cx="256" cy="224" r="28" fill="#eef2ff"/>
+  <circle cx="304" cy="176" r="26" fill="#ff6b35"/>
+  <circle cx="304" cy="176" r="10" fill="#fff5f0" opacity="0.9"/>
+</svg>
