@@ -560,9 +560,6 @@ export function PlaceDirectory({ categorySlug, page: pageNum, embedded = false, 
 
       <div
         style={{
-          position: "sticky",
-          top: embedded ? 0 : 58,
-          zIndex: 80,
           background: isDark ? "rgba(11,14,23,0.72)" : t.filterBg,
           backdropFilter: "blur(24px) saturate(160%)",
           WebkitBackdropFilter: "blur(24px) saturate(160%)",
