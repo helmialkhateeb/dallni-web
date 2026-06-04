@@ -11,7 +11,7 @@
     "places:photos": "node scripts/download-place-photos.mjs"
   },
   "dependencies": {
-    "@dalni/brand": "file:../packages/dalni-brand",
+    "@dalni/brand": "file:./packages/dalni-brand",
     "capacitor-secure-storage-plugin": "^0.10.0",
     "dexie": "^4.0.10",
     "leaflet": "^1.9.4",
