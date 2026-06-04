@@ -191,6 +191,8 @@ export function DetailPage({
           <img
             src={place.image}
             alt={ar ? place.nameAr : place.name}
+            fetchPriority="high"
+            decoding="async"
             style={{
               position: "absolute",
               inset: 0,

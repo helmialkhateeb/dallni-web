@@ -1,14 +1,25 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { T } from "../theme.js";
 import { useSettings } from "../context/SettingsContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import { usePageMeta } from "../seo/usePageMeta.js";
 
 export function ProfilePage() {
   const { lang, theme } = useSettings();
   const { user, logout, isAuthed } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const ar = lang === "ar";
   const t = T[theme];
+
+  usePageMeta({
+    title: ar ? "حسابي | دلّني" : "My account | Dallni",
+    description: ar
+      ? "إعدادات حسابك في دلّني وتسجيل الخروج."
+      : "Your Dallni account settings and sign out.",
+    canonicalPath: location.pathname,
+    noIndex: true,
+  });
 
   const btn = {
     display: "block",

@@ -1,22 +1,29 @@
 import { Link, useLocation } from "react-router-dom";
-import { T } from "../theme.js";
+import { T, fontSans } from "../theme.js";
 import { useSettings } from "../context/SettingsContext.jsx";
 
-function tabStyle(active, t, ar) {
+function tabStyle(active, t, ar, isDark) {
   return {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
     gap: 3,
-    padding: "8px 2px",
+    padding: "8px 2px 10px",
     textDecoration: "none",
     color: active ? "#00c896" : t.muted,
-    fontFamily: ar ? "'Cairo',sans-serif" : "'Outfit',sans-serif",
-    fontSize: "0.58rem",
+    fontFamily: ar ? "'Cairo', sans-serif" : fontSans(ar),
+    fontSize: "clamp(0.52rem, 2.8vw, 0.58rem)",
     fontWeight: active ? 800 : 600,
     minWidth: 0,
-    transition: "color 0.15s ease",
+    transition: "color 0.2s ease, filter 0.25s ease, box-shadow 0.25s ease",
+    filter: active
+      ? "drop-shadow(0 0 14px rgba(0,200,150,0.5))"
+      : isDark
+        ? "drop-shadow(0 0 10px rgba(0,200,150,0.16))"
+        : "drop-shadow(0 0 8px rgba(0,200,150,0.12))",
+    boxShadow: active ? "inset 0 -3px 0 #00c896, 0 -8px 24px rgba(0,200,150,0.12)" : "inset 0 -3px 0 transparent",
+    borderRadius: "12px 12px 0 0",
   };
 }
 
@@ -24,6 +31,7 @@ export function BottomTabBar() {
   const { lang, theme } = useSettings();
   const ar = lang === "ar";
   const t = T[theme];
+  const isDark = theme === "dark";
   const { pathname } = useLocation();
 
   const homeActive =
@@ -38,6 +46,7 @@ export function BottomTabBar() {
 
   return (
     <nav
+      className="bottom-tab-bar"
       dir={ar ? "rtl" : "ltr"}
       style={{
         position: "fixed",
@@ -63,50 +72,62 @@ export function BottomTabBar() {
           maxWidth: 440,
           margin: "0 auto",
           gap: 2,
-          padding: "0 6px",
+          paddingTop: 0,
+          paddingBottom: 0,
+          paddingLeft: "max(6px, env(safe-area-inset-left, 0px))",
+          paddingRight: "max(6px, env(safe-area-inset-right, 0px))",
         }}
       >
-        <Link to="/" style={tabStyle(homeActive, t, ar)}>
+        <Link to="/" style={tabStyle(homeActive, t, ar, isDark)}>
           <span style={{ fontSize: "1.28rem", lineHeight: 1 }}>🏠</span>
-          <span>{ar ? "الرئيسية" : "Home"}</span>
+          <span className="bottom-tab-label">{ar ? "الرئيسية" : "Home"}</span>
         </Link>
-        <Link to="/map" style={tabStyle(mapActive, t, ar)}>
+        <Link to="/map" style={tabStyle(mapActive, t, ar, isDark)}>
           <span style={{ fontSize: "1.28rem", lineHeight: 1 }}>🗺️</span>
-          <span>{ar ? "خريطة" : "Map"}</span>
+          <span className="bottom-tab-label">{ar ? "الخريطة" : "Map"}</span>
         </Link>
 
-        <Link
-          to="/browse"
+        <button
+          type="button"
+          className="bottom-tab-pick"
+          onClick={() => window.dispatchEvent(new CustomEvent("dalni-open-quiz"))}
           style={{
             position: "relative",
-            bottom: 14,
-            width: 56,
-            height: 56,
-            borderRadius: "50%",
-            background: "linear-gradient(145deg, #00c896, #00a87e)",
-            color: "#0b0e17",
+            bottom: 6,
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: "1.75rem",
-            fontWeight: 300,
-            textDecoration: "none",
-            boxShadow: "0 10px 28px rgba(0,200,150,0.45)",
-            border: "3px solid rgba(255,255,255,0.25)",
+            gap: 2,
+            minWidth: 56,
+            maxWidth: 76,
+            padding: "8px 6px",
+            borderRadius: 14,
+            border: "1px solid rgba(0,200,150,0.35)",
+            background: "linear-gradient(145deg, rgba(0,224,168,0.22), rgba(0,200,150,0.1))",
+            color: "#00c896",
+            cursor: "pointer",
+            fontFamily: ar ? "'Cairo', sans-serif" : fontSans(ar),
+            boxShadow: "0 1px 6px rgba(0,200,150,0.1)",
           }}
-          aria-label={ar ? "استكشف الأماكن" : "Browse places"}
-          title={ar ? "انتقل لقائمة الأماكن" : "Jump to place list"}
+          aria-label={ar ? "اختارلي مكان — دلّني يختار" : "Pick a place for me"}
+          title={ar ? "افتح تجربة الاختيار السريع" : "Open quick pick flow"}
         >
-          +
-        </Link>
+          <span style={{ fontSize: "1.1rem", lineHeight: 1 }} aria-hidden>
+            🎲
+          </span>
+          <span className="bottom-tab-label" style={{ fontSize: "clamp(0.5rem, 2.6vw, 0.56rem)", fontWeight: 800, color: "#00c896" }}>
+            {ar ? "اختارلي" : "Pick"}
+          </span>
+        </button>
 
-        <Link to="/favorites" style={tabStyle(favActive, t, ar)}>
+        <Link to="/favorites" style={tabStyle(favActive, t, ar, isDark)}>
           <span style={{ fontSize: "1.28rem", lineHeight: 1 }}>❤️</span>
-          <span>{ar ? "المفضلة" : "Saved"}</span>
+          <span className="bottom-tab-label">{ar ? "المحفوظات" : "Saved"}</span>
         </Link>
-        <Link to="/profile" style={tabStyle(profileActive, t, ar)}>
+        <Link to="/profile" style={tabStyle(profileActive, t, ar, isDark)}>
           <span style={{ fontSize: "1.28rem", lineHeight: 1 }}>👤</span>
-          <span>{ar ? "حسابي" : "Profile"}</span>
+          <span className="bottom-tab-label">{ar ? "حسابي" : "Profile"}</span>
         </Link>
       </div>
     </nav>

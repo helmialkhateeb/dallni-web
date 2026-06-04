@@ -1,26 +1,2 @@
-export const T = {
-  dark: {
-    bg: "#0b0e17",
-    surface: "#151a24",
-    card: "#151a24",
-    border: "rgba(255,255,255,0.07)",
-    border2: "rgba(255,255,255,0.11)",
-    text: "#eef2ff",
-    muted: "#7a88a8",
-    mid: "#4a5a78",
-    navBg: "rgba(11,14,23,0.96)",
-    filterBg: "rgba(11,14,23,0.95)",
-  },
-  light: {
-    bg: "#f0f2f8",
-    surface: "#ffffff",
-    card: "#ffffff",
-    border: "rgba(0,0,0,0.07)",
-    border2: "rgba(0,0,0,0.12)",
-    text: "#0e1117",
-    muted: "#6b7280",
-    mid: "#9ca3af",
-    navBg: "rgba(240,242,248,0.96)",
-    filterBg: "rgba(240,242,248,0.95)",
-  },
-};
+/** إعادة تصدير من الحزمة المشتركة — لا تعدّل الألوان هنا */
+export { T, fontSans, tokens, BRAND } from "@dalni/brand";

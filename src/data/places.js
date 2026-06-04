@@ -1,6 +1,4 @@
-import { LEGACY_RAW } from "./placesLegacy.js";
-import { DINING_EXTRAS_RAW } from "./placesDiningExtras.js";
-import { EXTRA_RAW } from "./places/extra/index.js";
+import { PROFESSIONAL_RAW } from "./placesFromProfessional.js";
 import { normalizeLatLngJordan } from "../utils/geo.js";
 import { inferPlaceFeatures } from "./placeFeatures.js";
 
@@ -160,6 +158,108 @@ function pickImage(p) {
   return loc("coffee-bar.jpg");
 }
 
+/** صور ثابتة أوصاف أغنى لأهم المعالم والمطاعم والمقاهى في الدليل */
+const LEGACY_ENRICH = {
+  1: {
+    image: loc("petra.jpg"),
+    descriptionAr:
+      "المدينة الوردية المنحوتة في الحجر النبتي: السيق الطويل، الخزنة، المدرج، والقصور على الواجهات العالية. ألوان الصخر تتغيّر مع الشمس من وردي إلى ذهبي. ننصح بنصف يوم كامل، حذاء مريح، وماء — وتذكرة مسبقة في المواسم المزدحمة.",
+    description:
+      "Nabataean Petra: the Siq, Treasury, theatre, and royal tombs carved into cliffs. Stone colours shift from rose to gold in sunlight. Plan half a day+, sturdy shoes, water, and advance tickets in busy seasons.",
+  },
+  2: {
+    image: loc("wadi-rum.jpg"),
+    descriptionAr:
+      "صحراء حمراء بأبراج رملية ومسارات جيب وليل تحت نجوم صافية. تجربة بدوية (خيم فاخرة أو تخييم بسيط)، تسلق صخور، وجولات غروب لا تُنسى. احجز مخيّماً أو جولة قبل الوصول في العطل.",
+    description:
+      "Red desert towers, jeep trails, Bedouin camps from rustic to luxury, climbing routes, and unforgettable sunsets. Book camps or tours ahead on holidays.",
+  },
+  3: {
+    image: loc("dead-sea.jpg"),
+    descriptionAr:
+      "أخفض نقطة على الأرض — طفو طبيعي في مياه شديدة الملوحة، طين غني بالمعادن، ومنتجعات على الشاطئ. تجنّب الغرز في الوجه والعينين، اشطف جيداً بعد البحر، ورطب بشرتك.",
+    description:
+      "The lowest point on Earth: effortless floating, mineral mud, and resort beaches. Avoid eyes/face dunking, rinse well after, and moisturise skin.",
+  },
+  4: {
+    image: loc("jerash.jpg"),
+    descriptionAr:
+      "أحد أعظم المواقع الرومانية خارج إيطاليا: ميدان البيضاوي، شارع الأعمدة، المسرح الجنوبي، والمعابد. مساحات واسعة للمشي — زر صباحاً أو عصراً لتجنّب حرارة منتصف النهار صيفاً.",
+    description:
+      "Among the best-preserved Roman cities: Oval Plaza, colonnaded streets, theatres, and temples. Large site — visit morning or late afternoon in summer heat.",
+  },
+  5: {
+    image: loc("red-sea-aqaba.jpg"),
+    descriptionAr:
+      "الشاطئ الأردني على البحر الأحمر: مياه دافئة، شعاب للغطس والسنوركلينج، وغروب على الجبال. مناسب للعائلات والباحثين عن نشاط مائي دون سفر بعيد.",
+    description:
+      "Jordan’s Red Sea coast: warm water, reefs for snorkelling/diving, and mountain sunsets. Great for families and easy beach days.",
+  },
+  6: {
+    image: loc("castle-karak.jpg"),
+    descriptionAr:
+      "قلعة صليبية ضخمة على تلّة تشرف على وادي عميق؛ ممرات، قاعات، وإطلالات بانورامية. تُجمع غالباً مع طريق الملوك أو غداء في الكرك — احذف ساعتين للزيارة والصور.",
+    description:
+      "Massive Crusader castle with passages, halls, and deep-valley views. Pair with Kings Highway or a Karak lunch — allow ~2 hours.",
+  },
+  7: {
+    image: loc("feast-table.jpg"),
+    descriptionAr:
+      "أجواء عائلية وأطباق أردنية أصيلة: منسف، مجدرة، مشاوي، ومقبلات بيتية. مناسب للعزائم والجمعات — احجز للمجموعات الكبيرة في أوقات الذروة.",
+    description:
+      "Family-style authentic Jordanian cuisine: mansaf, mujadara, grills, and home-style mezze. Ideal for gatherings — book ahead for large groups.",
+  },
+  8: {
+    image: loc("fine-dining.jpg"),
+    descriptionAr:
+      "مطعم لبناني راقٍ داخل فيلا تراثية: مازة فاخرة، مشاوي، وحلويات منزلية. أجواء مناسبة لعشاء هادئ أو مناسبة — سعر أعلى مع خدمة ولائحة نبيذ/مشروبات.",
+    description:
+      "Upscale Lebanese dining in a heritage villa: refined mezze, grills, and desserts. Suited to quiet dinners or occasions — premium pricing.",
+  },
+  9: {
+    image: loc("falafel-meze.jpg"),
+    descriptionAr:
+      "وجهة وسط البلد للفول والفلافل الطازجة والحمص بأسعار يومية. زحمة صباحية مزاياها الطعم الساخن والحركة الشعبية — مناسب للفطور السريع أو وجبة خفيفة.",
+    description:
+      "Downtown institution for hot foul, falafel, and hummus at everyday prices. Busy mornings mean fresh batches — perfect for quick breakfast.",
+  },
+  10: {
+    image: loc("books-cafe.jpg"),
+    descriptionAr:
+      "كافيه ثقافي على جبل عمان: رفوف كتب، إنترنت هادئ، وقهوة مناسبة للدراسة أو القراءة لساعات. جلسات داخلية وشرفة — مثالي للطلاب والكتاب.",
+    description:
+      "Cultural café on Jabal Amman: bookshelves, calm vibe, coffee suited to study or reading for hours. Indoor and terrace seating.",
+  },
+  24: {
+    image: loc("latte-specialty.jpg"),
+    descriptionAr:
+      "سبيشالتي في قلب عبدالي: تحضير بالتقطير والإسبريسو، حبوب متغيّرة، وطاقم يشرح النكهات. للي يبحث عن تجربة قهوة «تقنية» مع جلسة عصرية.",
+    description:
+      "Specialty coffee in Abdali: espresso, filter options, rotating beans, and baristas who explain flavours. For a serious coffee stop.",
+  },
+  42: {
+    image: loc("coffee-shop.jpg"),
+    descriptionAr:
+      "وجهة شبابية مزدحمة في عبدالي: قهوة يومية، جلسات طويلة، وأجواء حماسية مسائية. زحمة جزء من التجربة — مناسب للقعدة مع الأصحاب أكثر من الاجتماع الهادئ.",
+    description:
+      "Buzzing youth hub in Abdali: everyday coffee, long seating, lively evenings. Crowds are part of the vibe — better for friends than quiet work.",
+  },
+  54: {
+    image: loc("rooftop-view.jpg"),
+    descriptionAr:
+      "رووف بإطلالة واسعة على تموّج عمان — غروب مميز، قائمة مشروبات وقهوة، وجلسات خارجية. احجز وقت الغروب في عطلة نهاية الأسبوع؛ الأسعار أعلى من الكوفي العادي.",
+    description:
+      "Rooftop with sweeping Amman views — standout sunsets, drinks and coffee, outdoor seating. Book sunset slots on weekends; premium vs typical cafés.",
+  },
+  61: {
+    image: loc("latte-specialty.jpg"),
+    descriptionAr:
+      "تركيز على حبوب نادرة وتحضير احترافي: كوبنغ، V60، وإسبريسو متوازن. للهواة والي يبغوا يتعلموا أسماء المناطق والمزارع — جلسة أطول من «كوب سريع».",
+    description:
+      "Rare beans and precise brewing: cupping-style offerings, V60, balanced espresso. For enthusiasts who want origin stories — slower than a quick cup.",
+  },
+};
+
 /**
  * أسماء فروع/مناطق شائعة في البيانات — عربي → إنجليزي لعرض الفرع حسب لغة الواجهة.
  * يمكن توسيع الخريطة عند إضافة فروع جديدة.
@@ -213,6 +313,13 @@ const EN_TO_AR_BRANCH = {
 
 function looksArabicScript(text) {
   return /[\u0600-\u06FF]/.test(String(text || ""));
+}
+
+/** عرض `area` في الاستبيان — التخزين غالباً عربي */
+export function formatQuizAreaLabel(area, lang) {
+  const s = String(area || "").trim();
+  if (!s) return "";
+  return lang === "ar" ? s : branchEnFromAr(s) || s;
 }
 
 function branchEnFromAr(ar) {
@@ -285,6 +392,13 @@ export function branchLabel(b, lang = "en") {
  * إن لم تتوفر إحداثيات صالحة يُبنى الوجهة من الاسم + المنطقة + المحافظة.
  * روابط `googleMapsUrl` اليدوية على المكان/الفرع تُستخدم في الواجهة قبل استدعاء هذه الدالة.
  */
+/** عرض نقطة على Google Maps (مشاركة / فتح من الرابط `?lat=&lng=`). */
+export function buildGoogleMapsPlaceUrl(lat, lng) {
+  const n = normalizeLatLngJordan(lat, lng);
+  if (!n) return null;
+  return `https://www.google.com/maps?q=${encodeURIComponent(`${n.lat},${n.lng}`)}`;
+}
+
 export function buildGoogleMapsDestinationUrl(p) {
   const lat = Number(p?.lat);
   const lng = Number(p?.lng);
@@ -397,24 +511,8 @@ function row(p) {
   };
 }
 
-const LEGACY_PATCHED = LEGACY_RAW.map((p) =>
-  p.id === 16
-    ? {
-        ...p,
-        area: "عدة مناطق",
-        /** فروع بإحداثيات منفصلة — يتغيّر الدبوس وخرائط Google حسب الفرع المختار */
-        branches: [
-          { label: "سيتي مول", lat: 31.9883, lng: 35.9917 },
-          { label: "عبدون", lat: 31.9489, lng: 35.8881 },
-          { label: "مكة مول", lat: 31.9907, lng: 35.8648 },
-        ],
-        lat: 31.9883,
-        lng: 35.9917,
-      }
-    : p,
-);
-
-const MERGED = [...LEGACY_PATCHED, ...EXTRA_RAW, ...DINING_EXTRAS_RAW];
+/** مصدر البيانات الرئيسي: Dalni_Professional_Readable.xlsx — `npm run import:professional-xlsx` */
+const MERGED = [...PROFESSIONAL_RAW];
 
 /**
  * حماية ضد تضخيم العدد بسبب تكرار ID بين المصادر.

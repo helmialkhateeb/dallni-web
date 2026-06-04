@@ -16,10 +16,11 @@ export function PlaceCardCompact({ place, lang, theme, distanceKm = null, index 
   return (
     <button
       type="button"
+      className="card-press"
       onClick={() => navigate(`/place/${place.id}`)}
       style={{
         flex: "0 0 auto",
-        width: "min(280px, 78vw)",
+        width: "min(280px, calc(100vw - 28px))",
         display: "flex",
         flexDirection: ar ? "row-reverse" : "row",
         alignItems: "stretch",

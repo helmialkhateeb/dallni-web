@@ -11,14 +11,33 @@
       name="description"
       content="دلّني — دليل أماكن في الأردن: مطاعم، مقاهي، أنشطة وخريطة. Dallni — discover places in Jordan."
     />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="دلّني — Dallni" />
+    <meta
+      property="og:description"
+      content="دلّني — دليل أماكن في الأردن: مطاعم، مقاهي، أنشطة وخريطة. Dallni — discover places in Jordan."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="دلّني — Dallni" />
+    <meta
+      name="twitter:description"
+      content="دلّني — دليل أماكن في الأردن: مطاعم، مقاهي، أنشطة وخريطة. Dallni — discover places in Jordan."
+    />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' https://accounts.google.com https://appleid.cdn-apple.com; connect-src 'self' https: https://accounts.google.com https://appleid.apple.com https://*.googleapis.com; img-src 'self' data: blob: https://maps.googleapis.com https://*.tile.openstreetmap.org https://images.unsplash.com https://images.pexels.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src https://accounts.google.com https://appleid.apple.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self' https://accounts.google.com https://appleid.cdn-apple.com; connect-src 'self' https: https://accounts.google.com https://appleid.apple.com https://*.googleapis.com; img-src 'self' data: blob: https://maps.googleapis.com https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com https://images.unsplash.com https://images.pexels.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://appleid.apple.com; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <title>دلّني — Dallni</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="icon" type="image/svg+xml" href="/dalni-logo.svg" />
   </head>
-  <body style="margin:0;background:#0b0e17">
+  <body style="margin: 0; background: #0b0e17">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

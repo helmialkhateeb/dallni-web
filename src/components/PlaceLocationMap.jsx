@@ -2,6 +2,7 @@ import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import L from "leaflet";
 import { T } from "../theme.js";
 import { normalizeLatLngJordan } from "../utils/geo.js";
+import { MAP_TILE_ATTRIBUTION, MAP_TILE_URL, MAP_MAX_ZOOM } from "../utils/mapBasemap.js";
 import { buildGoogleStaticMapImageUrl } from "../utils/googleStaticMapUrl.js";
 import { LeafletInvalidateSize } from "./LeafletInvalidateSize.jsx";
 import markerIconUrl from "leaflet/dist/images/marker-icon.png";
@@ -43,8 +44,8 @@ export function PlaceLocationMap({
   const nLat = fixed?.lat ?? Number(lat);
   const nLng = fixed?.lng ?? Number(lng);
   const pos = [nLat, nLng];
-  const zoom = approximate ? 14 : 16;
-  const minZ = approximate ? 10 : 11;
+  const zoom = approximate ? 15 : 17;
+  const minZ = approximate ? 11 : 12;
   const googleOpenHref = isHttpUrl(openInGoogleMapsUrl)
     ? openInGoogleMapsUrl.trim()
     : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${nLat},${nLng}`)}`;
@@ -95,9 +96,9 @@ export function PlaceLocationMap({
       <div
         className="place-detail-map"
         style={{
-          height: 280,
+          height: 320,
           width: "100%",
-          minHeight: 220,
+          minHeight: 260,
           borderRadius: 16,
           overflow: "hidden",
           border: `1px solid ${t.border}`,
@@ -121,13 +122,13 @@ export function PlaceLocationMap({
                 lng: nLng,
                 zoom,
                 width: 640,
-                height: 280,
+                height: 320,
                 mapType: staticMapType || undefined,
                 apiKey: googleMapsKey,
               })}
               alt=""
               width={640}
-              height={280}
+              height={320}
               decoding="async"
               fetchPriority="low"
               style={{
@@ -145,15 +146,13 @@ export function PlaceLocationMap({
               center={pos}
               zoom={zoom}
               minZoom={minZ}
-              maxZoom={19}
+              maxZoom={MAP_MAX_ZOOM}
               scrollWheelZoom={false}
+              zoomSnap={0.25}
               style={{ height: "100%", width: "100%" }}
             >
               <LeafletInvalidateSize />
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/">OSM</a>'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              />
+              <TileLayer attribution={MAP_TILE_ATTRIBUTION} url={MAP_TILE_URL} maxZoom={MAP_MAX_ZOOM} />
               <Marker key={mapKey} position={pos} icon={icon} />
             </MapContainer>
             <a

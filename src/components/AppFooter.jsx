@@ -16,9 +16,13 @@ export function AppFooter() {
   };
   return (
     <footer
+      className="app-footer"
       style={{
         marginTop: "auto",
-        padding: "16px 16px calc(28px + 88px + env(safe-area-inset-bottom, 0px))",
+        paddingTop: 16,
+        paddingRight: "max(14px, env(safe-area-inset-right, 0px))",
+        paddingBottom: "calc(28px + 88px + env(safe-area-inset-bottom, 0px))",
+        paddingLeft: "max(14px, env(safe-area-inset-left, 0px))",
         borderTop: `1px solid ${t.border}`,
         background: t.bg,
       }}

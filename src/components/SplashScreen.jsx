@@ -9,7 +9,8 @@ import { T } from "../theme.js";
 const EXIT_MS = 400;
 /** خروج عند تخطي — أسرع بدون شاشة بيضاء */
 const SKIP_EXIT_MS = 160;
-const SPLASH_MS = 2600;
+/** أقصر قليلاً لتشعّس أسرع دون إزعاج من يحب الرسوم */
+const SPLASH_MS = 1700;
 
 export function SplashScreen({ lang, onDone }) {
   const [phase, setPhase] = useState(0);
@@ -271,6 +272,56 @@ export function SplashScreen({ lang, onDone }) {
           >
             {ar ? "اكتشف أحلى أماكن الأردن" : "Discover Jordan's best spots"}
           </p>
+          <p
+            style={{
+              fontFamily: "'Cairo',sans-serif",
+              fontSize: "clamp(0.72rem, 2.6vw, 0.82rem)",
+              color: "rgba(238,242,255,0.45)",
+              marginTop: 10,
+              textAlign: "center",
+              maxWidth: 340,
+              lineHeight: 1.5,
+              opacity: textOp,
+              transition: reduceMotion ? "none" : "opacity 0.55s ease",
+            }}
+          >
+            {ar
+              ? "تصفّح · خريطة · مفضلة — فلاتر سريعة ووصف بالعربي أو الإنجليزي."
+              : "Browse · map · favorites — quick filters in Arabic or English."}
+          </p>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: 8,
+              marginTop: 14,
+              opacity: textOp,
+              transition: reduceMotion ? "none" : "opacity 0.55s ease",
+              maxWidth: 360,
+            }}
+          >
+            {(ar
+              ? ["محافظات حقيقية", "اقتراحات ذكية", "قريب منك"]
+              : ["Real governorates", "Smart hints", "Near you"]
+            ).map((label) => (
+              <span
+                key={label}
+                style={{
+                  fontSize: "0.68rem",
+                  fontWeight: 800,
+                  padding: "6px 12px",
+                  borderRadius: 100,
+                  border: "1px solid rgba(0,200,150,0.22)",
+                  color: "rgba(180,255,230,0.85)",
+                  fontFamily: "'Cairo',sans-serif",
+                  letterSpacing: "0.02em",
+                }}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
 
           <div
             style={{

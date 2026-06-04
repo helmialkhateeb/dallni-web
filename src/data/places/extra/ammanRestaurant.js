@@ -990,5 +990,26 @@ export const AMMAN_RESTAURANT_RAW = [
     "lng": 35.892,
     "emoji": "🇯🇴",
     "locationApproximate": true
+  },
+  {
+    "id": 600,
+    "name": "Juicy & Smoke",
+    "nameAr": "جوسي ومدخن",
+    "category": "restaurant",
+    "priceRange": "medium",
+    "governorate": "عمان",
+    "area": "خلدا",
+    "rating": 4.6,
+    "reviewCount": 400,
+    "descriptionAr": "شاورما ووجبات ساندويش بطريقة عصرية؛ توصيل سريع.",
+    "description": "Shawarma and sandwiches with modern service and delivery.",
+    "tags": ["شاورما", "ساندويش", "خلدا"],
+    "openingHours": "١٢:٠٠ م - ١٢:٠٠ ص",
+    "phone": "+962798685849",
+    "lat": 31.9928,
+    "lng": 35.8423,
+    "emoji": "🥙",
+    "googleMapsUrl": "https://maps.app.goo.gl/Z3xuz8EKpfCsBKQr7",
+    "locationApproximate": true
   }
 ];

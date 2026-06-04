@@ -1,29 +1,31 @@
-import { useState, useRef, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { T } from "../theme.js";
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { usePlatform } from "@dalni/brand";
+import { T, fontSans } from "../theme.js";
 import { LOGO_URL } from "../brand.js";
 import { useSettings } from "../context/SettingsContext.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
 import { HamburgerNavMenu } from "./HamburgerNavMenu.jsx";
 
+/**
+ * الشريط بـ dir=ltr ثابت: شعار يمين.
+ * الويب: روابط وسط الشريط (navbar) بدون همبرغر.
+ * التطبيق: همبرغر يسار للقائمة الكاملة (حساب، ثيم، لغة، إلخ).
+ */
 export function NavBar() {
-  const { lang, setLang, theme, setTheme } = useSettings();
-  const { user, logout, isAuthed } = useAuth();
-  const navigate = useNavigate();
+  const { lang, theme } = useSettings();
+  const platform = usePlatform();
   const ar = lang === "ar";
-  const isDark = theme === "dark";
+  const uiFont = fontSans(ar);
   const t = T[theme];
-  const [menuOpen, setMenuOpen] = useState(false);
   const [burgerOpen, setBurgerOpen] = useState(false);
-  const menuRef = useRef(null);
 
-  useEffect(() => {
-    const close = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false);
-    };
-    document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
-  }, []);
+  const webNav = [
+    { to: "/browse", ar: "استكشف", en: "Explore" },
+    { to: "/map", ar: "الخريطة", en: "Map" },
+    { to: "/favorites", ar: "المحفوظات", en: "Saved" },
+    { to: "/profile", ar: "حسابي", en: "Profile" },
+    { to: "/about", ar: "عن دلّني", en: "About" },
+  ];
 
   return (
     <nav
@@ -34,214 +36,96 @@ export function NavBar() {
         background: t.navBg,
         backdropFilter: "blur(24px)",
         borderBottom: `1px solid ${t.border}`,
-        padding: "0 16px",
-        minHeight: 58,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        flexWrap: "wrap",
-        gap: 8,
+        paddingTop: "env(safe-area-inset-top, 0px)",
+        paddingBottom: 0,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 10 }} dir="ltr">
-        <HamburgerNavMenu t={t} ar={ar} isDark={isDark} onOpenChange={setBurgerOpen} />
-        <Link
-          to="/"
-          style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}
-        >
-          <img
-            src={LOGO_URL}
-            alt={ar ? "شعار دلّني" : "Dallni logo"}
-            width={36}
-            height={36}
-            decoding="async"
-            fetchPriority="high"
-            style={{
-              width: 36,
-              height: 36,
-              objectFit: "contain",
-              display: "block",
-              flexShrink: 0,
-            }}
-          />
-          <div
-            style={{
-              fontFamily: "'Cairo',sans-serif",
-              fontSize: "1.45rem",
-              fontWeight: 900,
-              color: "#00c896",
-              letterSpacing: "-0.02em",
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-            }}
+      <div
+        className="nav-bar-inner"
+        dir="ltr"
+        style={{
+          maxWidth: 1100,
+          margin: "0 auto",
+          width: "100%",
+          boxSizing: "border-box",
+          paddingLeft: "max(10px, env(safe-area-inset-left, 0px))",
+          paddingRight: "max(10px, env(safe-area-inset-right, 0px))",
+          minHeight: "calc(58px + env(safe-area-inset-top, 0px))",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 12,
+        }}
+      >
+        {platform !== "web" && (
+          <div className="nav-bar-burger" style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+            <HamburgerNavMenu onOpenChange={setBurgerOpen} />
+          </div>
+        )}
+
+        {platform === "web" && (
+          <nav
+            className="nav-web-links nav-web-links--pro"
+            aria-label={ar ? "روابط رئيسية" : "Primary links"}
+            dir={ar ? "rtl" : "ltr"}
+            style={{ fontFamily: uiFont }}
           >
-            <span style={{ color: t.text }}>دلّني</span>
-            <div
+            {webNav.map((item) => (
+              <NavLink key={item.to} to={item.to} className={({ isActive }) => `nav-web-link ${isActive ? "is-active" : ""}`}>
+                {ar ? item.ar : item.en}
+              </NavLink>
+            ))}
+          </nav>
+        )}
+
+        <div className="nav-bar-logo nav-brand-pill" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", minWidth: 0 }}>
+          <Link
+            to="/"
+            style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", minWidth: 0 }}
+          >
+            <img
+              src={LOGO_URL}
+              alt={ar ? "شعار دلّني" : "Dallni logo"}
+              width={34}
+              height={34}
+              decoding="async"
+              fetchPriority="high"
               style={{
-                width: 7,
-                height: 7,
-                background: "#ff6b35",
-                borderRadius: "50%",
-                animation: "blink 2s ease-in-out infinite",
+                width: 34,
+                height: 34,
+                objectFit: "contain",
+                display: "block",
+                flexShrink: 0,
               }}
             />
-          </div>
-        </Link>
-      </div>
-
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginInlineStart: "auto" }} dir={ar ? "rtl" : "ltr"}>
-        <button
-          type="button"
-          onClick={() => setTheme(isDark ? "light" : "dark")}
-          style={{
-            width: 44,
-            height: 26,
-            borderRadius: 100,
-            border: `1px solid ${t.border}`,
-            background: t.surface,
-            cursor: "pointer",
-            display: "flex",
-            alignItems: "center",
-            padding: 3,
-          }}
-        >
-          <div
-            style={{
-              width: 20,
-              height: 20,
-              borderRadius: "50%",
-              background: "#00c896",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "0.68rem",
-              transition: "transform 0.3s",
-              transform: isDark ? "translateX(0)" : "translateX(18px)",
-            }}
-          >
-            {isDark ? "🌙" : "☀️"}
-          </div>
-        </button>
-        <div
-          style={{
-            display: "flex",
-            gap: 3,
-            background: t.surface,
-            border: `1px solid ${t.border}`,
-            borderRadius: 100,
-            padding: 3,
-          }}
-        >
-          {["ar", "en"].map((l) => (
-            <button
-              key={l}
-              type="button"
-              onClick={() => setLang(l)}
+            <div
               style={{
-                padding: "4px 12px",
-                borderRadius: 100,
-                border: "none",
-                fontSize: "0.74rem",
-                fontWeight: 600,
-                cursor: "pointer",
-                background: lang === l ? "#00c896" : "transparent",
-                color: lang === l ? "#0b0e17" : t.muted,
-                fontFamily: "'Outfit',sans-serif",
+                fontFamily: uiFont,
+                fontSize: "clamp(1.15rem, 3.5vw, 1.38rem)",
+                fontWeight: 900,
+                letterSpacing: "-0.02em",
+                display: "flex",
+                alignItems: "center",
+                gap: 5,
+                minWidth: 0,
               }}
             >
-              {l === "ar" ? "عربي" : "EN"}
-            </button>
-          ))}
-        </div>
-
-        {!isAuthed && (
-          <Link
-            to="/profile"
-            title={ar ? "حسابي" : "Profile"}
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: "50%",
-              border: `1px solid ${t.border}`,
-              background: t.surface,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              textDecoration: "none",
-              fontSize: "1.1rem",
-            }}
-          >
-            👤
-          </Link>
-        )}
-        {isAuthed ? (
-          <div ref={menuRef} style={{ position: "relative" }}>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setMenuOpen((o) => !o);
-              }}
-              style={{
-                padding: "8px 14px",
-                borderRadius: 100,
-                border: `1px solid rgba(0,200,150,0.35)`,
-                background: "rgba(0,200,150,0.12)",
-                color: "#00c896",
-                fontFamily: "'Cairo',sans-serif",
-                fontSize: "0.85rem",
-                fontWeight: 800,
-                cursor: "pointer",
-                maxWidth: 160,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {user.displayName}
-            </button>
-            {menuOpen && (
+              <span className="nav-brand-text" style={{ color: t.text, whiteSpace: "nowrap" }}>
+                {ar ? "دلّني" : "Dalni"}
+              </span>
               <div
                 style={{
-                  position: "absolute",
-                  top: "calc(100% + 6px)",
-                  [ar ? "left" : "right"]: 0,
-                  minWidth: 160,
-                  background: t.surface,
-                  border: `1px solid ${t.border}`,
-                  borderRadius: 12,
-                  boxShadow: "0 12px 40px rgba(0,0,0,0.2)",
-                  overflow: "hidden",
-                  zIndex: 200,
+                  width: 6,
+                  height: 6,
+                  background: "#00c896",
+                  borderRadius: "50%",
+                  animation: "blink 2s ease-in-out infinite",
+                  flexShrink: 0,
                 }}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    logout();
-                    setMenuOpen(false);
-                    navigate("/");
-                  }}
-                  style={{
-                    width: "100%",
-                    padding: "12px 16px",
-                    border: "none",
-                    background: "transparent",
-                    color: t.text,
-                    fontFamily: "'Cairo',sans-serif",
-                    fontSize: "0.88rem",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                    textAlign: ar ? "right" : "left",
-                  }}
-                >
-                  {ar ? "تسجيل الخروج" : "Log out"}
-                </button>
-              </div>
-            )}
-          </div>
-        ) : null}
+              />
+            </div>
+          </Link>
+        </div>
       </div>
     </nav>
   );

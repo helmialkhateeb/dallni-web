@@ -14,7 +14,16 @@ import {
 import { formatGovernorateLabel } from "../data/places.js";
 import { placeListHeroImage } from "../utils/placeListHeroImage.js";
 
-export function PlaceCard({ place, lang, theme, index, isFavorite, onToggleFavorite, distanceKm = null }) {
+export function PlaceCard({
+  place,
+  lang,
+  theme,
+  index,
+  isFavorite,
+  onToggleFavorite,
+  distanceKm = null,
+  suggestionReason = null,
+}) {
   const ar = lang === "ar";
   const t = T[theme];
   const ci = catInfo(place.category);
@@ -39,14 +48,14 @@ export function PlaceCard({ place, lang, theme, index, isFavorite, onToggleFavor
         overflow: "hidden",
         cursor: "pointer",
         transition: "all 0.3s cubic-bezier(0.34,1.56,0.64,1)",
-        transform: hov ? "translateY(-6px) scale(1.01)" : "none",
+        transform: hov ? "translateY(-5px) scale(1.02)" : "none",
         boxShadow: hov
-          ? "0 24px 48px rgba(0,0,0,0.22)"
+          ? "0 28px 56px rgba(0,0,0,0.38), 0 0 0 1px rgba(0,200,150,0.15)"
           : isFavorite
-            ? "0 0 0 1px rgba(244,63,94,0.2), 0 8px 28px rgba(244,63,94,0.1)"
+            ? "0 0 0 1px rgba(244,63,94,0.2), 0 10px 32px rgba(244,63,94,0.12)"
             : theme === "light"
-              ? "0 2px 14px rgba(0,0,0,0.06)"
-              : "none",
+              ? "0 4px 18px rgba(0,0,0,0.07)"
+              : "0 12px 36px rgba(0,0,0,0.42)",
         animation: "cardIn 0.45s ease both",
         animationDelay: `${index * 0.04}s`,
         display: "flex",
@@ -56,7 +65,7 @@ export function PlaceCard({ place, lang, theme, index, isFavorite, onToggleFavor
     >
       <div
         style={{
-          height: 185,
+          height: 200,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -89,20 +98,52 @@ export function PlaceCard({ place, lang, theme, index, isFavorite, onToggleFavor
               position: "absolute",
               inset: 0,
               zIndex: 2,
-              background: `linear-gradient(145deg, ${place.color}aa 0%, transparent 45%, rgba(0,0,0,0.35) 100%)`,
+              background: `linear-gradient(to top, rgba(4,7,12,0.92) 0%, rgba(4,7,12,0.45) 38%, transparent 62%), linear-gradient(145deg, ${place.color}99 0%, transparent 48%, rgba(0,0,0,0.25) 100%)`,
+              pointerEvents: "none",
             }}
           />
         )}
+        {heroSrc && (
+          <div
+            dir={ar ? "rtl" : "ltr"}
+            style={{
+              position: "absolute",
+            bottom: shouldShowPlaceRating(place.rating) ? 56 : 16,
+            left: 14,
+            right: 14,
+            zIndex: 8,
+              pointerEvents: "none",
+            }}
+          >
+            <div
+              style={{
+                fontSize: "1.08rem",
+                fontWeight: 900,
+                color: "#fff",
+                lineHeight: 1.28,
+                maxHeight: "2.6em",
+                overflow: "hidden",
+                display: "-webkit-box",
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: "vertical",
+                textShadow: "0 2px 18px rgba(0,0,0,0.9), 0 4px 32px rgba(0,0,0,0.55)",
+                fontFamily: ar ? "'Cairo',sans-serif" : "'Outfit',sans-serif",
+              }}
+            >
+              {ar ? place.nameAr : place.name}
+            </div>
+          </div>
+        )}
         <span
           style={{
-            fontSize: heroSrc ? "2.85rem" : "4.2rem",
+            fontSize: heroSrc ? "2.35rem" : "4.2rem",
             transition: "transform 0.35s ease",
-            transform: hov ? "scale(1.13) translateY(-4px)" : "scale(1)",
+            transform: hov ? "scale(1.08) translateY(-2px)" : "scale(1)",
             filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.45))",
             zIndex: 3,
             position: heroSrc ? "absolute" : "relative",
-            bottom: heroSrc ? 14 : undefined,
-            [ar ? "left" : "right"]: heroSrc ? 14 : undefined,
+            top: heroSrc ? 52 : undefined,
+            [ar ? "right" : "left"]: heroSrc ? 14 : undefined,
           }}
         >
           {place.emoji}
@@ -236,11 +277,11 @@ export function PlaceCard({ place, lang, theme, index, isFavorite, onToggleFavor
       </div>
       <div
         style={{
-          padding: "13px 15px 11px",
+          padding: "16px 18px 14px",
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          gap: 7,
+          gap: 8,
         }}
         dir={ar ? "rtl" : "ltr"}
       >
@@ -248,11 +289,12 @@ export function PlaceCard({ place, lang, theme, index, isFavorite, onToggleFavor
           <div
             style={{
               fontFamily: ar ? "'Cairo',sans-serif" : "'Outfit',sans-serif",
-              fontSize: "1.04rem",
+              fontSize: heroSrc ? "0.98rem" : "1.1rem",
               fontWeight: 900,
               color: t.text,
-              lineHeight: 1.2,
+              lineHeight: 1.25,
               marginBottom: ar ? 2 : 0,
+              opacity: heroSrc ? 0.92 : 1,
             }}
           >
             {ar ? place.nameAr : place.name}
@@ -260,6 +302,24 @@ export function PlaceCard({ place, lang, theme, index, isFavorite, onToggleFavor
           {ar && (
             <div style={{ fontSize: "0.69rem", color: t.mid, fontFamily: "'Outfit',sans-serif" }}>{place.name}</div>
           )}
+          {suggestionReason ? (
+            <div
+              style={{
+                marginTop: 8,
+                fontSize: "0.7rem",
+                fontWeight: 700,
+                color: "#00a87e",
+                lineHeight: 1.45,
+                fontFamily: ar ? "'Cairo',sans-serif" : "'Outfit',sans-serif",
+                padding: "8px 10px",
+                borderRadius: 12,
+                background: theme === "dark" ? "rgba(0,200,150,0.1)" : "rgba(0,200,150,0.08)",
+                border: `1px solid ${theme === "dark" ? "rgba(0,200,150,0.22)" : "rgba(0,200,150,0.2)"}`,
+              }}
+            >
+              🎯 {suggestionReason}
+            </div>
+          ) : null}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
           <span style={{ fontSize: "0.69rem", color: t.muted }}>

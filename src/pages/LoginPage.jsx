@@ -11,6 +11,7 @@ import { shouldOfferGoogleButton } from "../utils/googleAuth.js";
 import "./AuthPages.css";
 import { safeRedirectPath } from "../utils/navigation.js";
 import { toAr } from "../utils/format.js";
+import { usePageMeta } from "../seo/usePageMeta.js";
 
 const accent = "#00c896";
 const accent2 = "#00a87e";
@@ -23,6 +24,15 @@ export function LoginPage() {
   const ar = lang === "ar";
   const t = T[theme];
   const isDark = theme === "dark";
+
+  usePageMeta({
+    title: ar ? "تسجيل الدخول | دلّني" : "Sign in | Dallni",
+    description: ar
+      ? "تسجيل الدخول إلى دلّني لمزامنة المفضلة عبر الأجهزة."
+      : "Sign in to Dallni to sync favorites across devices.",
+    canonicalPath: location.pathname,
+    noIndex: true,
+  });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);

@@ -11,6 +11,7 @@ import { shouldOfferGoogleButton } from "../utils/googleAuth.js";
 import "./AuthPages.css";
 import { safeRedirectPath } from "../utils/navigation.js";
 import { toAr } from "../utils/format.js";
+import { usePageMeta } from "../seo/usePageMeta.js";
 
 const accent = "#00c896";
 const accent2 = "#00a87e";
@@ -23,6 +24,16 @@ export function SignupPage() {
   const ar = lang === "ar";
   const t = T[theme];
   const isDark = theme === "dark";
+
+  usePageMeta({
+    title: ar ? "إنشاء حساب | دلّني" : "Create account | Dallni",
+    description: ar
+      ? "إنشاء حساب في دلّني لحفظ المفضلة والمزامنة."
+      : "Create a Dallni account to save favorites and sync.",
+    canonicalPath: location.pathname,
+    noIndex: true,
+  });
+
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

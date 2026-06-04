@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { T } from "../theme.js";
 import { useSettings } from "../context/SettingsContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -7,15 +7,26 @@ import { useFavorites } from "../hooks/useFavorites.js";
 import { PLACES, formatGovernorateLabel } from "../data/places.js";
 import { PlaceCard } from "../components/PlaceCard.jsx";
 import { toAr } from "../utils/format.js";
+import { usePageMeta } from "../seo/usePageMeta.js";
 
 export function FavoritesPage() {
   const { lang, theme } = useSettings();
   const { user, token, isAuthed } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { ids, ready, toggle, isFav } = useFavorites(user, token);
   const ar = lang === "ar";
   const t = T[theme];
   const isDark = theme === "dark";
+
+  usePageMeta({
+    title: ar ? "مفضّلتي | دلّني" : "Favorites | Dallni",
+    description: ar
+      ? "أماكنك المحفوظة في دلّني — تظهر هنا بعد تسجيل الدخول."
+      : "Your saved places on Dallni — shown here when you are signed in.",
+    canonicalPath: location.pathname,
+    noIndex: true,
+  });
 
   const favPlaces = useMemo(() => {
     const list = PLACES.filter((p) => ids.has(p.id));
@@ -42,7 +53,7 @@ export function FavoritesPage() {
           marginBottom: 10,
         }}
       >
-        ❤️ {ar ? "مفضلتي" : "Favorites"}
+        ❤️ {ar ? "المحفوظات" : "Saved"}
       </h1>
       {isAuthed && (
         <p style={{ color: t.muted, fontSize: "0.9rem", marginBottom: 22 }}>
@@ -97,11 +108,11 @@ export function FavoritesPage() {
       ) : favPlaces.length === 0 ? (
         <div style={{ textAlign: "center", padding: "48px 20px", background: t.surface, borderRadius: 20, border: `1px solid ${t.border}` }}>
           <div style={{ fontSize: "2.8rem", marginBottom: 12 }}>💾</div>
-          <p style={{ fontFamily: "'Cairo',sans-serif", fontWeight: 700, color: t.text, marginBottom: 8 }}>
-            {ar ? "لا توجد أماكن محفوظة بعد" : "No saved places yet"}
+          <p style={{ fontFamily: "'Cairo','Tajawal',sans-serif", fontWeight: 700, color: t.text, marginBottom: 8 }}>
+            {ar ? "لا أماكن محفوظة بعد 😢" : "No saved places yet 😢"}
           </p>
           <Link to="/" style={{ color: "#00c896", fontWeight: 700 }}>
-            {ar ? "تصفّح الأماكن" : "Browse places"}
+            {ar ? "استكشاف الأماكن" : "Browse places"}
           </Link>
         </div>
       ) : (

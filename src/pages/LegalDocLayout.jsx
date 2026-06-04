@@ -1,15 +1,41 @@
-import { Link } from "react-router-dom";
+import { useMemo } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { T } from "../theme.js";
 import { useSettings } from "../context/SettingsContext.jsx";
+import { usePageMeta } from "../seo/usePageMeta.js";
 
 const accent = "#00c896";
 
 /** إطار موحّد لصفحات النصوص الرسمية — خلفية وبطاقة بنفس أسلوب صفحات الدخول */
 export function LegalDocLayout({ title, children }) {
   const { lang, theme } = useSettings();
+  const location = useLocation();
   const ar = lang === "ar";
   const t = T[theme];
   const isDark = theme === "dark";
+
+  const legalDescription = useMemo(() => {
+    const p = location.pathname;
+    if (p.includes("privacy")) {
+      return ar
+        ? "سياسة خصوصية تطبيق دلّني: البيانات التي قد تُجمع، التخزين، والحقوق."
+        : "Dallni privacy policy: data we may collect, storage, and your rights.";
+    }
+    if (p.includes("terms")) {
+      return ar
+        ? "شروط استخدام تطبيق دلّني: الترخيص، المسؤولية، والحساب."
+        : "Dallni terms of use: licence, liability, and accounts.";
+    }
+    return ar
+      ? "نبذة عن تطبيق دلّني — دليل أماكن في الأردن والمفضلة والخريطة."
+      : "About Dallni — a Jordan places guide with map and favorites.";
+  }, [location.pathname, ar]);
+
+  usePageMeta({
+    title: `${title} | ${ar ? "دلّني" : "Dallni"}`,
+    description: legalDescription.slice(0, 300),
+    canonicalPath: location.pathname,
+  });
 
   return (
     <div
